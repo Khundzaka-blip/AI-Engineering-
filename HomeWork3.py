@@ -1,20 +1,15 @@
-payment = 50 
-    
-print(f"Reamining to be paid: {payment} GEL")
+import random
 
+nums = []
 
-while payment > 0:
-  money = int(input("Insert a banknote: "))
+for i in range(20):
+  nums.append(random.randint(-50, 50))
 
-  if money != 5 and money != 10 and money != 20:
-    print("Insert a valid banknote!!!")
-  else:
-    payment = payment - money
+even_nums = []
 
-    if payment > 0:
-      print(f"Reamining to be paid: {payment} GEL")
+for i in nums:
+  if i % 2 == 0:
+    even_nums.append(i)
 
-if payment < 0:
-  print(f"Your change is: {0 - payment} GEL")  #0 უარყოფით რიცხვს გაადაქცვევს დადებითად რითიც ხურდა დადებითი გამოვა
-else:
-  print("You do not get any change.")     
+print(f"first list: ", nums)
+print(f"even numbers: ", even_nums)
