@@ -1,8 +1,11 @@
-number = int(input("Enter a number: "))
+nums = [5, 10, 15, 20, 25]
 
-factorial = 1
+total = 0
 
-for i in range (1, 6): #მარა წესით (1, number + 1)-იც შემიძლია რო ვქნა
-  factorial *= i
+for i in nums:
+  total += i
 
-print(factorial)  
+average = total / len(nums)
+
+print(f"Result: ", total)
+print(f"Average: ", average)
