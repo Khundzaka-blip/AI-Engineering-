@@ -1,8 +1,6 @@
-number = int(input("Enter a number: "))
+nums = {}
 
-factorial = 1
+for i in range(1, 11):
+  nums[i] = i ** 2
 
-for i in range (1, 6): #მარა წესით (1, number + 1)-იც შემიძლია რო ვქნა
-  factorial *= i
-
-print(factorial)  
+print(nums)  
