@@ -1,20 +1,13 @@
-payment = 50 
-    
-print(f"Reamining to be paid: {payment} GEL")
+def convert_to_snake(text):
+    snake_case = ""
+    for letter in text:
+        if letter.isupper():
+            snake_case += "_" + letter.lower()
+        else:
+            snake_case += letter
+    return snake_case.lstrip("_")
 
-
-while payment > 0:
-  money = int(input("Insert a banknote: "))
-
-  if money != 5 and money != 10 and money != 20:
-    print("Insert a valid banknote!!!")
-  else:
-    payment = payment - money
-
-    if payment > 0:
-      print(f"Reamining to be paid: {payment} GEL")
-
-if payment < 0:
-  print(f"Your change is: {0 - payment} GEL")  #0 უარყოფით რიცხვს გაადაქცვევს დადებითად რითიც ხურდა დადებითი გამოვა
-else:
-  print("You do not get any change.")     
+print(convert_to_snake("HelloWorld")) 
+print(convert_to_snake("ConvertToSnakeCase"))
+print(convert_to_snake("ThisIsAnExample"))
+print(convert_to_snake("FirstName"))
