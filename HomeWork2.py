@@ -1,14 +1,13 @@
-def check_text(text):
-  count = 0
+def sep_nums(*args):
+  even = []
+  odd = []
 
-  for letter in text:
-    if letter.isupper():
-      count += 1
+  for num in args:
+    if num % 2 == 0:
+      even.append(num)
+    else:
+      odd.append(num)
 
-  return count, text.upper()
+  return even, odd
 
-upper_text = input("Enter text: ")
-upper_text = check_text(upper_text)
-
-print("Big Letters: ", upper_text[0])
-print("Uppercase Text: ", upper_text[1])
+print("Even and Odd numbers: ", sep_nums(1, 2, 3, 4, 5, 6, 7, 8, 9, 10))

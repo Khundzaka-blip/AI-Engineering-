@@ -1,13 +1,16 @@
-def convert_to_snake(text):
-    snake_case = ""
-    for letter in text:
-        if letter.isupper():
-            snake_case += "_" + letter.lower()
-        else:
-            snake_case += letter
-    return snake_case.lstrip("_")
+def count_words(sentence):
+  words = sentence.lower().split()
+  word_count = {}
 
-print(convert_to_snake("HelloWorld")) 
-print(convert_to_snake("ConvertToSnakeCase"))
-print(convert_to_snake("ThisIsAnExample"))
-print(convert_to_snake("FirstName"))
+  for word in words:
+    word = word.strip(".,!?;")
+
+    if word in word_count:
+      word_count[word] += 1
+    else:
+      word_count[word] = 1
+
+  return word_count
+
+sentence = input("Enter a sentence: ")
+print("Word Count: ", count_words(sentence))
