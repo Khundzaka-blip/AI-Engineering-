@@ -1,10 +1,20 @@
-def sum_nums(count = 5):
-  total = 0
+def fee(func):
+  def wrapper(balance, money):
+    money += 1
 
-  for i in range(count):
-    num = int(input("Enter number: "))
-    total += num
+    if balance >= money:
+      return func(balance, money)
+    else:
+      return "Not Enough Money!!!"
 
-  return total
 
-print("Sum of numbers: ", sum_nums())
+  return wrapper
+
+@fee
+def pay(balance, money):
+  balance -= money
+  return balance
+
+print(pay(100, 50))
+print(pay(50, 150))
+ 
