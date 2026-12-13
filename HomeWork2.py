@@ -1,13 +1,21 @@
-def sep_nums(*args):
-  even = []
-  odd = []
+def count_calls(func):
+  count = 0
 
-  for num in args:
-    if num % 2 == 0:
-      even.append(num)
-    else:
-      odd.append(num)
+  def wrapper():
+    nonlocal count
+    count += 1
+    print(f"Function was called - {count} - times!")
+    return func()
 
-  return even, odd
+  return wrapper
 
-print("Even and Odd numbers: ", sep_nums(1, 2, 3, 4, 5, 6, 7, 8, 9, 10))
+
+@count_calls
+def hello():
+  print("Hello!")
+
+hello()
+hello()
+hello()
+hello()
+hello()  
